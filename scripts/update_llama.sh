@@ -16,10 +16,12 @@ check_openvino() {
     fi
 }
 
-do_cpu()      { check_cpu;      build_backend "$REPO_DIR" "$INSTALL_DIR" cpu; }
-do_vulkan()   { check_vulkan;   build_backend "$REPO_DIR" "$INSTALL_DIR" vulkan   -DGGML_VULKAN=ON; }
-do_nvidia()   { check_nvidia;   build_backend "$REPO_DIR" "$INSTALL_DIR" nvidia   -DGGML_CUDA=ON; }
-do_openvino() { check_openvino; build_backend "$REPO_DIR" "$INSTALL_DIR" openvino -DGGML_OPENVINO=ON; }
+RPC_FLAGS="-DGGML_RPC=ON"
+
+do_cpu()      { check_cpu;      build_backend "$REPO_DIR" "$INSTALL_DIR" cpu      $RPC_FLAGS; }
+do_vulkan()   { check_vulkan;   build_backend "$REPO_DIR" "$INSTALL_DIR" vulkan   -DGGML_VULKAN=ON   $RPC_FLAGS; }
+do_nvidia()   { check_nvidia;   build_backend "$REPO_DIR" "$INSTALL_DIR" nvidia   -DGGML_CUDA=ON     $RPC_FLAGS; }
+do_openvino() { check_openvino; build_backend "$REPO_DIR" "$INSTALL_DIR" openvino -DGGML_OPENVINO=ON $RPC_FLAGS; }
 
 run_backend() {
     case "$1" in
