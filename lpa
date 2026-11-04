@@ -35,7 +35,7 @@ usage() {
 lpa - llama.cpp model manager
 
 Usage:
-  lpac <command> [arguments]
+  lpa <command> [arguments]
 
 Commands:
 
@@ -46,14 +46,14 @@ Commands:
       List available GGUF files in a HuggingFace repository
 
       Example:
-        lpac files ggml-org/gemma-3-4b-it-GGUF
+        lpa files ggml-org/gemma-3-4b-it-GGUF
 
 
   pull <hf-repo> <filename.gguf>
       Download a GGUF model without starting it
 
       Example:
-        lpac pull ggml-org/gemma-3-4b-it-GGUF gemma-3-4b-it-Q4_K_M.gguf
+        lpa pull ggml-org/gemma-3-4b-it-GGUF gemma-3-4b-it-Q4_K_M.gguf
 
 
   run [model]
@@ -62,12 +62,12 @@ Commands:
       If no model is given, select interactively.
 
       Examples:
-        lpac run
-        lpac run Qwen3.5-9B-Q4_K_M
+        lpa run
+        lpa run Qwen3.5-9B-Q4_K_M
 
       Extra options are passed directly to llama-cli:
 
-        lpac run model --ctx-size 16384
+        lpa run model --ctx-size 16384
 
 
   serve [model]
@@ -76,13 +76,13 @@ Commands:
       If no model is given, select interactively.
 
       Examples:
-        lpac serve
-        lpac serve Qwen3.5-9B-Q4_K_M
+        lpa serve
+        lpa serve Qwen3.5-9B-Q4_K_M
 
       Extra options are passed directly to llama-server:
 
-        lpac serve model --port 8080
-        lpac serve model --host 0.0.0.0
+        lpa serve model --port 8080
+        lpa serve model --host 0.0.0.0
 
 
   stop
@@ -110,8 +110,8 @@ Commands:
       If no model is given, select interactively.
 
       Examples:
-        lpac remove
-        lpac remove Qwen3.5-9B-Q4_K_M
+        lpa remove
+        lpa remove Qwen3.5-9B-Q4_K_M
         
 
   uninstall
@@ -131,16 +131,16 @@ Environment:
 Examples:
 
   Start chat:
-      lpac run
+      lpa run
 
   Start API server:
-      lpac serve
+      lpa serve
 
   Use a specific model:
-      lpac run Qwen3.5-9B-Q4_K_M
+      lpa run Qwen3.5-9B-Q4_K_M
 
   Download a model:
-      lpac pull org/model model.gguf
+      lpa pull org/model model.gguf
 
 
 EOF
