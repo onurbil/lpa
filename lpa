@@ -385,6 +385,34 @@ case "$1" in
         echo "Port: 8080"
         echo
 
+        MMPROJ_ARGS=()
+        if [[ " $* " != *" --mmproj "* ]]; then
+            STEM=$(basename "$MODEL_PATH" .gguf | sed -E 's/-(Q[0-9][A-Za-z0-9_]*|BF16|F16|F32)$//')
+            MMPROJ_PATH=""
+            for Q in Q8_0 F16 BF16; do
+                CAND="$CACHE_DIR/mmproj-${STEM}-${Q}.gguf"
+                if [[ -f "$CAND" ]]; then
+                    MMPROJ_PATH="$CAND"
+                    break
+                fi
+            done
+
+            if [[ -n "$MMPROJ_PATH" && -t 0 ]]; then
+                echo "Found projector: $(basename "$MMPROJ_PATH") ($(du -h "$MMPROJ_PATH" | cut -f1))"
+                echo "It enables audio/image input but uses extra RAM."
+                read -r -p "Load it? [y/N] " ANSWER
+                if [[ "$ANSWER" =~ ^[Yy]$ ]]; then
+                    MMPROJ_ARGS=(--mmproj "$MMPROJ_PATH")
+                fi
+                echo
+            fi
+        fi
+
+        echo "Starting llama-server"
+        echo "Model: $(basename "$MODEL_PATH")"
+        [[ ${#MMPROJ_ARGS[@]} -gt 0 ]] && echo "Projector: $(basename "${MMPROJ_ARGS[1]}")"
+        echo "Port: 8080"
+        echo
 
         LD_LIBRARY_PATH="$LLAMA_LIB${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" \
         exec "$LLAMA_SERVER_BIN" \
@@ -392,6 +420,7 @@ case "$1" in
             --port 8080 \
             --jinja \
             --chat-template-kwargs '{"enable_thinking":false}' \
+            "${MMPROJ_ARGS[@]}" \
             "$@"
         ;;
 
