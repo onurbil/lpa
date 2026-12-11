@@ -159,7 +159,7 @@ download_model() {
     local repo="$1"
     local file="$2"
 
-    mkdir -p "$CACHE_DIR"
+    mkdir -p "$(dirname "$CACHE_DIR/$file")"
 
     URL="https://huggingface.co/$repo/resolve/main/$file?download=true"
 
